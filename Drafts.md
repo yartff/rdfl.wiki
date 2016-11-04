@@ -15,3 +15,7 @@ built-ins
 :str(T);
 T: SHELL, C, DOUBLEQUOTE, SINGLEQUOTE, QUOTE
 ```
+```
+:identifier(T);
+T: C, BLOCK, ALLOW_DASH, DISALLOW_UNDERSCORE
+```
