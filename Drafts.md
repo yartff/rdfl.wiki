@@ -1,7 +1,9 @@
 BNF protocol ideas/draft
 
+rule attributes
 ```
-hash ::= xb{8} "-" xb{4} "-" xb{4} "-" xb{4} "-" xb{12};
+hash(+spaceSensitive) ::= xb{8} "-" xb{4} "-" xb{4} "-" xb{4} "-" xb{12};
+// Won't consume blank characters between tokens
 ```
 
 ```
