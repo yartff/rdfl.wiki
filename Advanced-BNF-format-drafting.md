@@ -1,7 +1,3 @@
-```-> until (includes)```  
-```-< until (excludes)```  
-```> var;```  
-
 CSV
 ```
 sepchar ::= +ifExists(+args["p"], ","); // comma by default
@@ -18,7 +14,8 @@ json_number
 ```
 digit19 ::= '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9';
 digit ::= '0' | digit19;
-number(+spaceSensitive) ::= [ "-" ]? ( "0" | ( digit19 [digit]*)) [ '.' [digit]+ ]? [ ("e" | "E") ["+" | "-"]? [digit]+ ]?
+number(+spaceSensitive) ::= [ "-" ]? ( "0" | ( digit19 [digit]*))  
+[ '.' [digit]+ ]? [ ("e" | "E") ["+" | "-"]? [digit]+ ]?;
 ```
 
 Op list
@@ -33,3 +30,6 @@ Op list
 +id
 ()
 ```
+```-> until (includes)```  
+```-< until (excludes)```  
+```> var;```
