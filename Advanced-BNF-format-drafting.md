@@ -1,7 +1,22 @@
+```
+:error(string str) = e
+d_opt_mandatory ::= {
+  if (_argsGet("d") == nil)  {
+    :raiseError("d option unspecified");
+  }
+}
+```
+
+Native types
+```
+nil, string, number, floating point, ...
+```
+You can create custom types by returning a validated chunk or string.
+
 CSV
 ```
-sepchar ::= +ifExists(+args["p"], ","); // comma by default
-simpleField(+spaceSensitive) ::= -< sepchar;
+sepchar ::= :argsGet("p", ","); // comma by default
+simpleField() +spaceSensitive ::= -< sepchar;
 quoteField ::= '"' -> '"' [ '"' quoteField ]?;
 
 field(+group) ::= quoteField | simpleField;
