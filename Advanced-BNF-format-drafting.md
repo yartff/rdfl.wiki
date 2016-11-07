@@ -1,15 +1,24 @@
 ```
-:error(string str) = e
+:error(string str) = e ::= { return (TODO) };
 d_opt_mandatory ::= {
-  if (_argsGet("d") == nil)  {
+  if (:argsGet("d") == nil)  {
     :raiseError("d option unspecified");
   }
-}
+};
+
+default_opt(string opt, string default) > string r ::= {
+  local string u = :argsGet(opt);
+  if (u == nil) { return default; }
+  return (u);
+};
+
+
 ```
 
-Native types
+Types are just chunk of data validated by a rule.  
+Native types:
 ```
-nil, string, number, floating point, ...
+nil, string, number, floating point, 
 ```
 You can create custom types by returning a validated chunk or string.
 
@@ -48,3 +57,8 @@ Op list
 ```-> until (includes)```  
 ```-< until (excludes)```  
 ```> var;```
+
+contexts:
+ids
+if a rule > 0 && rdfl_p_setcontext, then the last context has been set to current
+ctxid_t getLastCtxId(void);
