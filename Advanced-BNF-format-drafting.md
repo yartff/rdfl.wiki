@@ -1,5 +1,5 @@
 ```
-:error(string str) = e ::= { return (TODO) };
+:error(string str) = e ::= { return (TODO); };
 d_opt_mandatory ::= {
   if (:argsGet("d") == nil)  {
     :raiseError("d option unspecified");
