@@ -19,15 +19,11 @@
 
 TODO:
 ===
- 
-* RDFL_TRACK (line, col)
-* SAVE_CONTEXT RESTORE_CONTEXT mechanics
+
 * Investigate about O_NONBLOCK on socket
 * consumers for EOF, range, peek_ndx, peek_pop, ...
 * Reconsider the impact of allowing data force consume during an RDFL_AUTOREAD routine
 * LAST_FETCH_CONTAINS
 * option to generate c source code parsing the bnf using rdfl
-* Use above option to make proper error report on bnf parsing
 * group rule to extract as a single string
 * could even use variables to launch rules anytime
-* devel.c for every heavy task for dumping negative contexts
