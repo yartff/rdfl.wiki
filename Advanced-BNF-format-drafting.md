@@ -1,5 +1,7 @@
 ```
-:error(string str) = e ::= { return (TODO); };
+[":"]? idFuncName [ "(" idType idParamName [ "," idType idParamName ]* ]? [ idReturnType ]?
+
+:error(string str) type ::= { return (TODO); };
 d_opt_mandatory ::= {
   if (:argsGet("d") == nil)  {
     :raiseError("d option unspecified");
@@ -11,8 +13,6 @@ default_opt(string opt, string default) > string r ::= {
   if (u == nil) { return default; }
   return (u);
 };
-
-
 ```
 
 Types are just chunk of data validated by a rule.  
