@@ -1,6 +1,11 @@
 ```
-[":"]? idFuncName [ "(" idType idParamName [ "," idType idParamName ]* ]? [ idReturnType ]?
+[":"]? idFuncName [ '(' idType idParamName [ "," idType idParamName ]* ')' ]? [ idReturnType ]?
 
+prm ::= idType idParamName;
+[":"]? idFuncName [ '(' :listFmt(prm, ",") ')' ]? [ idReturnType ]?
+```
+
+```
 :error(string str) type ::= { return (TODO); };
 d_opt_mandatory ::= {
   if (:argsGet("d") == nil)  {
