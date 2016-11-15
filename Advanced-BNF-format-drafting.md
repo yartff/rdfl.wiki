@@ -23,7 +23,7 @@ sepchar ::= {
 };
 
 simpleField() +spaceSensitive ::= -< sepchar;
-quoteField ::= '"' -> '"' [ '"' {
+quoteField ::= '"' -> '"' [ '"' .fail {
   :raiseError("double quote expected");
 } quoteField ]?;
 
