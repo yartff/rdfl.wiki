@@ -1,37 +1,31 @@
 ```
-[":"]? idFuncName [ '(' idType idParamName [ "," idType idParamName ]* ')' ]? [ idReturnType ]?
+func ::= [":"]? idFuncName [ '(' idType idParamName [ "," idType idParamName ]* ')' ]? [ idReturnType ]?
 
 prm ::= idType idParamName;
-[":"]? idFuncName [ '(' :listFmt(prm, ",") ')' ]? [ idReturnType ]?
-```
-
-```
-:error(string str) type ::= { return (TODO); };
-d_opt_mandatory ::= {
-  if (:argsGet("d") == nil)  {
-    :raiseError("d option unspecified");
-  }
-};
-
-default_opt(string opt, string default) > string r ::= {
-  local string u = :argsGet(opt);
-  if (u == nil) { return default; }
-  return (u);
-};
+func ::= [":"]? idFuncName [ '(' :listFmt(prm, ",") ')' ]? [ idReturnType ]?
 ```
 
 Types are just chunk of data validated by a rule.  
 Native types:
 ```
-nil, string, number, floating point, 
+nil, string, number, func.
 ```
 You can create custom types by returning a validated chunk or string.
 
 CSV
 ```
-sepchar ::= :argsGet("p", ","); // comma by default
+sepchar ::= {
+  s = :argsGet("p");
+  if (s == :nil) {
+    s = ",";
+  }
+  return (s);
+};
+
 simpleField() +spaceSensitive ::= -< sepchar;
-quoteField ::= '"' -> '"' [ '"' quoteField ]?;
+quoteField ::= '"' -> '"' [ '"' {
+  :raiseError("double quote expected");
+} quoteField ]?;
 
 field(+group) ::= quoteField | simpleField;
 fline = r ::= field [ sepchar field ]* > r +escapeStr("\n");
