@@ -61,3 +61,14 @@ contexts:
 ids
 if a rule > 0 && rdfl_p_setcontext, then the last context has been set to current
 ctxid_t getLastCtxId(void);
+
+```
+(("abcd"))  \1 \2
+lol ::= a > var_a b > var_b { } ;
+mdr ::= a;
+
+command ::= "/u/([.]+)['/']?".regexp() { this[1]; } | "mdr";
+rule -extern ::= command(first_arg) {
+  this.funcExec();
+}
+```
