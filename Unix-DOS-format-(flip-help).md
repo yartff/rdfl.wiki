@@ -21,3 +21,11 @@ One of -u, -m, or -h is required;  others are optional.  See user manual.
 
 May be invoked as "toix" (same as "flip -u") or "toms" (same as "flip -m").
 ```
+
+```
+:set_inputStyle(string style);
+:set_outputStyle(string style);
+> "dos", "unix", "bin", "Autodetect". (Auto in output will set the same as input)
+
+:read_NL();
+```
