@@ -1,3 +1,4 @@
+```
 %yartFF@DT-FR-QUCA 559:flip -h
 File interchange program flip version 1.20.  Copyright 1989 Rahul Dhesi,
 All rights reserved.  Both noncommercial and commercial copying, use, and
@@ -19,3 +20,4 @@ One of -u, -m, or -h is required;  others are optional.  See user manual.
    -z     truncate file at first control Z encountered
 
 May be invoked as "toix" (same as "flip -u") or "toms" (same as "flip -m").
+```
