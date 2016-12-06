@@ -29,3 +29,8 @@ May be invoked as "toix" (same as "flip -u") or "toms" (same as "flip -m").
 
 :read_NL();
 ```
+
+for every buffers
+```c
+size_t    initial_size;
+```
