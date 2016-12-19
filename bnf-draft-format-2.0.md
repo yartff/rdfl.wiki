@@ -14,10 +14,11 @@
 ** Basics
 */
 
+testcall        ::= 
 
 value           ::= [ "nil" | "true" | "false" ]#match(:identifier);
 nativeType      ::= [ "func" | "bool" | "number" | "string" ]#match(:identifier);
-customType      ::= [ "@".continue [ "list" | "tree" ]#match(:identifier);
+containerType   ::= "@".continue [ "list" | "tree" | "stack" | "queue" ]#match(:identifier);
 type            ::= nativeType | customType;
 keyword         ::= [ "while" | "if" ]#match(:identifier);
 
