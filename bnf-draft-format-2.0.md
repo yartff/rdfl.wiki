@@ -1,4 +1,4 @@
-```
+```c
 /*
 ** 0
 ** Default Behaviour
