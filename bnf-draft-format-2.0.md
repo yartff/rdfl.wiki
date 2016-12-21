@@ -39,7 +39,13 @@ ruleBody		::= :list(&orList, null); // null -> needs blank separator
 **		#catch codeSegment:		Execute code upon exception caught
 **		#0 codeSegment:			Execute code if factor returned
 */
-
+/*
+**		action on
+**		flag_activates, flag_run - (int level)
+**		-spaceSensitive
+**		-terminalSymbol
+**
+*/
 /*
 ** "@" :identifier				-> container
 **
@@ -84,6 +90,7 @@ varDecl         ::= type :identifier;
 ** this.count
 ** this.result (0: none, 1: count, 2: syntaxError)
 */
+
 
 /*
 **
