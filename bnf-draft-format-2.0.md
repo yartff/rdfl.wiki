@@ -1,15 +1,16 @@
 ```c
 // syntax
 
-stx_nativeValue					::= [ "nil" | "true" | "false" ]#as(&:identifier);
-stx_nativeType					::= [ "func" | "bool" | "int" | "str" ]#as(&:identifier);
-stx_keyword						::= [ "while" | "if" | "else" | "throw" | "for"  | "this"]#as(&:identifier);
+stx_nativeValue					::= [ "nil" | "true" | "false" ]#as(&:identifier%BNF);
+stx_nativeType					::= [ "func" | "bool" | "int" | "str" ]#as(&:identifier%BNF);
+stx_keyword						::= [ "while" | "if" | "else" | "throw" | "for"  | "this"]#as(&:identifier%BNF);
 stc_nativeContainerType			::= [ "list" ]#as(&:identifier%BNF)
 // std.bnf
 
 :list(rule elem, str sep = ",") > int i ::=
 	{ i = 0; } [ elem { ++i; } [ sep#continue elem { ++i; } ]* ]? ")";
-
+:needBlank -sp	::= " " | "\t" | "\n" | "\r"
+	
 // !#$%^&*_+=-.,/?
 // ::= @container
 // rule[params] [-option]* [ ">" var]
@@ -19,14 +20,14 @@ postRExec -sp	::= "#"#continue postRName [ "("#continue [ paramList ]? ")" ]?
 postRExecList	::= [ postRExec ]*;
 
 
-ruleCall -sp	::=	[ ":" ]?#continue :identifier [ paramList ]?;
-match			::=	:str | ruleCall;
-group			::=	"[" rule "]" [ "*" | "?" | "+"]?;
+ruleCall -sp	::=	[ ":" ]?#continue :identifier%BNF [ paramList ]?;
+match			::=	:str%D | ruleCall;
+group			::=	"[" ruleBody "]" [ "*" | "?" | "+"]?;
 
 routine			::=	group | match;
 factor			::=	routine postRExecList [ codeSegment ]?
-orList			::=	:list(factor, "|");
-rule			::= :list(orList, null); // null -> needs blank separator
+orList			::=	:list(&factor, "|");
+ruleBody		::= :list(&orList, null); // null -> needs blank separator
 
 /*
 ** routine "#" :identifier		-> post-routine condition/execution
@@ -56,12 +57,11 @@ ruleOption -spaceSensitive ::= "-" :identifier [ "=" ["yes" | "no"]#as(&:identif
 ruleCall_name   ::= :identifier;
 ruleCall        ::= [ ":" ]? ruleCall_name;
 ruleCalls       ::= [ ruleCall ]*;
-rule            ::= :identifier
+ruleDecl		::= :identifier
                     [ paramList ]? // ? -> .0 {}
                     [ ">"#continue varDecl ]?
-                    [ ruleOption ]*
-                    "::="
-                    :list(&factor, "|"); // apply #continue on factor
+                    [ ruleOption ]*;
+rule            ::=  ruleDecl "::=" ruleBody;
 
 containerType -spaceSensitive  ::= "@"#continue stx_nativeContainer;
 type            ::= nativeType | customType;
@@ -78,6 +78,8 @@ varDecl         ::= type :identifier;
 // file.func ?
 // > rule ptr with prototype (or rule arrays)
 // custom types (structs)
+
+// RDFL_P_NEEDBLANK
 /*
 ** this.count
 ** this.result (0: none, 1: count, 2: syntaxError)
