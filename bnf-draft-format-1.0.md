@@ -11,18 +11,8 @@ listNFmt(string sep, rule route, int n) > bool ::= {
 }
 ```
 
-```
-listFmt(string sep, rule route) > int ::= {
-  int   i;
-  route() /* .catch { return (ERR_BNF); } */ .0 { return (0) };
-  i = 0;
-  while {
-    sep#asRule() .0 { return (i); };
-    route() .catch .0 { return (ERR_BNF); };
-    ++i;
-  }
-  return (i);
-}
+```c++
+listFmt(string sep, rule route) > int i = 0 ::= route { ++i; } [ sep#continue route { ++i; } ]*;
 ```
 
 Types are just chunk of data validated by a rule.  
@@ -36,7 +26,7 @@ CSV
 ```
 sepchar ::= ',';
 simpleField() -spaceSensitive ::= :readUntil(sepchar);
-quoteField ::= '"' :readUntil('"') .fail { ERR_BNF } [ '"'#continue quoteField.0{ :raiseError( ]?;
+quoteField ::= '"' :readUntil('"') #throw {  } [ '"'#continue quoteField ]?;
 ```
 
 json_number
